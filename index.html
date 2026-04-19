@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Gallery</title>
+    <style>
+        :root {
+            --primary-color: #ff5722;
+            --bg-color: #0f0f0f;
+            --card-bg: #1a1a1a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .gallery-wrapper {
+            width: 90%;
+            max-width: 1000px;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        
+        .main-window {
+            width: 100%;
+            height: 450px;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #333;
+            background: #000;
+        }
+
+        #main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease;
+        }
+
+    
+        .thumbnail-grid {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto; 
+            padding: 10px 5px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary-color) #333;
+        }
+
+        
+        .thumbnail-grid::-webkit-scrollbar { height: 6px; }
+        .thumbnail-grid::-webkit-scrollbar-thumb { background: var(--primary-color);
+             border-radius: 10px;
+            }
+
+        .thumb {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            opacity: 0.6;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            flex-shrink: 0; 
+        }
+
+        .thumb:hover {
+            opacity: 1;
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 87, 34, 0.3);
+        }
+
+        
+        .thumb.active {
+            opacity: 1;
+            border-color: var(--primary-color);
+        }
+
+        h2 { 
+            margin-bottom: 20px; 
+            font-weight: 300; 
+            letter-spacing: 2px; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gallery-wrapper">
+        <h2>ANIME ART GALLERY</h2>
+        
+        <div class="main-window">
+            <img id="main-image" src="HD-wallpaper-anime-landscape-torii-shrine-scenic-trees-statue-anime-thumbnail.jpg" alt="Gallery Preview">
+        </div>
+
+        <div class="thumbnail-grid">
+        
+            <img class="thumb active" src="HD-wallpaper-anime-couple-scenic-romance-clouds-cute-anime-thumbnail.jpg" data-large="HD-wallpaper-anime-couple-scenic-romance-clouds-cute-anime-thumbnail.jpg">
+            <img class="thumb" src="HD-wallpaper-anime-couple-sunset-cityscape-scenic-mood-relaxing-crescent-anime-thumbnail.jpg" data-large="HD-wallpaper-anime-couple-sunset-cityscape-scenic-mood-relaxing-crescent-anime-thumbnail.jpg">
+            <img class="thumb" src="HD-wallpaper-anime-landscape-beyond-the-clouds-sunset-scenic-birds-anime-thumbnail.jpg" data-large="HD-wallpaper-anime-landscape-beyond-the-clouds-sunset-scenic-birds-anime-thumbnail.jpg">
+            <img class="thumb" src="HD-wallpaper-anime-scenery-sunset-anime-school-girl-clouds-artwork-anime-thumbnail.jpg" data-large="HD-wallpaper-anime-scenery-sunset-anime-school-girl-clouds-artwork-anime-thumbnail.jpg">
+            <img class="thumb" src="HD-wallpaper-anime-street-festival-anime-girl-yukata-umbrella-scenic-trees-anime-thumbnail.jpg" data-large="HD-wallpaper-anime-street-festival-anime-girl-yukata-umbrella-scenic-trees-anime-thumbnail.jpg">
+            <img class="thumb" src="HD-wallpaper-anime-sunset-landscape-scenic-clouds-anime-thumbnail.jpg" data-large="HD-wallpaper-anime-sunset-landscape-scenic-clouds-anime-thumbnail.jpg">
+            <img class="thumb" src="HD-wallpaper-cherry-blossom-anime-landscape-scenic-street-sky-anime-thumbnail.jpg" data-large="HD-wallpaper-cherry-blossom-anime-landscape-scenic-street-sky-anime-thumbnail.jpg">
+            <img class="thumb" src="HD-wallpaper-fantasy-landscape-colorful-scenic-trees-fantasy-thumbnail.jpg" data-large="HD-wallpaper-fantasy-landscape-colorful-scenic-trees-fantasy-thumbnail.jpg">
+            <img class="thumb" src="HD-wallpaper-romantic-couple-sunset-scenic-landscape-thumbnail.jpg" data-large="HD-wallpaper-romantic-couple-sunset-scenic-landscape-thumbnail.jpg">
+        </div>
+    </div>
+
+    <script>
+        const main = document.getElementById("main-image");
+        const thumbs = document.querySelectorAll(".thumb");
+
+        thumbs.forEach(thumb => {
+            thumb.addEventListener("mouseenter", function() {
+                
+                const newImage = this.getAttribute("data-large");
+
+                
+                main.style.opacity = "0";
+
+                setTimeout(() => {
+                    
+                    main.src = newImage;
+                    
+                    main.style.opacity = "1";
+                }, 200);
+
+                
+                thumbs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+    
+</body>
+</html>
